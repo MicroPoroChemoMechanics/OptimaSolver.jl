@@ -14,7 +14,7 @@ the mathematical derivation):
 | `∂n_∂μ0` | $n_s \times n_s$ | $\partial n^*/\partial(\mu^0/RT)$ — response to standard potentials |
 
 Both matrices are computed at marginal cost ($m$ back-substitutions against the
-already-factored Schur complement $S = A H^{-1} A^\top$).
+already-factored Schur complement $S = A H^{-1} A^\mathsf{T}$).
 
 ## Computing sensitivity matrices
 

@@ -72,7 +72,7 @@ on the open positive orthant $n > 0$. Then
 *Proof.* For any $v \in \mathbb{R}^{n_s}$,
 
 ```math
-v^\top \nabla^2\varphi\, v
+v^\mathsf{T} \nabla^2\varphi\, v
   \;=\; \sum_i \frac{v_i^2}{n_i} \;-\; \frac{1}{N}\Bigl(\sum_i v_i\Bigr)^{2}.
 ```
 
@@ -84,7 +84,7 @@ By Cauchy–Schwarz, writing $v_i = \bigl(v_i/\sqrt{n_i}\bigr)\sqrt{n_i}$,
   \;=\; N \sum_i \frac{v_i^{2}}{n_i},
 ```
 
-so $v^\top \nabla^2\varphi\, v \ge 0$. Equality in Cauchy–Schwarz holds exactly
+so $v^\mathsf{T} \nabla^2\varphi\, v \ge 0$. Equality in Cauchy–Schwarz holds exactly
 when $v_i/\sqrt{n_i} \propto \sqrt{n_i}$, that is $v \propto n$. $\;\square$
 
 ### One $\varphi$ per phase, and the aqueous convention
@@ -99,7 +99,7 @@ same one. With solutes carrying $\ln\bigl(n_i/(n_w M_w)\bigr)$ and the solvent
 $\ln x_w$, write $S = \sum_{i \ne w} n_i$ and $s = \sum_{i \ne w} v_i$. Then
 
 ```math
-v^\top \nabla^2\varphi\, v
+v^\mathsf{T} \nabla^2\varphi\, v
   \;=\; \sum_{i \ne w} \frac{v_i^{2}}{n_i}
       \;-\; \frac{2 v_w s}{n_w}
       \;+\; \frac{S\, v_w^{2}}{n_w^{2}}
@@ -185,7 +185,7 @@ and the iteration count do not depend on how much matter the system holds.
 
 ### Stability of a variable on its bound
 
-With the reduced gradient $s = \nabla f(n) + A^\top y$, the optimality conditions
+With the reduced gradient $s = \nabla f(n) + A^\mathsf{T} y$, the optimality conditions
 of the problem above read
 
 ```math
@@ -226,7 +226,7 @@ stays legitimately on its bound. The step $d$ minimizes the quadratic model of $
 linearized balance,
 
 ```math
-\min_{d}\ \tfrac12\, d^\top H d + g^\top d
+\min_{d}\ \tfrac12\, d^\mathsf{T} H d + g^\mathsf{T} d
 \qquad \text{s.t.} \quad A_B d_B + A_N d_N = -(A n - b),
 ```
 
@@ -235,9 +235,9 @@ feasible step is $d = d_p + Z\, d_N$, where $d_p = (A_B^{-1}(b - A n),\, 0)$ and
 $Z = \begin{pmatrix} -R \\ I \end{pmatrix}$, and the model is minimized at
 
 ```math
-\left(Z^\top H Z\right) d_N = -Z^\top \left(g + H d_p\right),
+\left(Z^\mathsf{T} H Z\right) d_N = -Z^\mathsf{T} \left(g + H d_p\right),
 \qquad
-A_B^\top y^{+} = -\left(g + H d\right)_B .
+A_B^\mathsf{T} y^{+} = -\left(g + H d\right)_B .
 ```
 
 A full step meets the balance exactly, whatever the start.
@@ -307,7 +307,7 @@ to a minimum, and a method that accepts every step stays there. At convergence
 the reduced Hessian is tested,
 
 ```math
-Z^\top H Z + 10^{-8}\, Z^\top D Z \succ 0,
+Z^\mathsf{T} H Z + 10^{-8}\, Z^\mathsf{T} D Z \succ 0,
 \qquad D = \mathrm{diag}(1/n),
 ```
 
@@ -340,10 +340,10 @@ $H_{nq} = \partial g / \partial q$ and $(V_n, V_q)$ the Jacobian of $v$, the ste
 of the free amounts and of the parameters solves
 
 ```math
-\begin{pmatrix} Z^\top H Z & Z^\top (H Z_q + H_{nq}) \\ V_n Z & V_n Z_q + V_q \end{pmatrix}
+\begin{pmatrix} Z^\mathsf{T} H Z & Z^\mathsf{T} (H Z_q + H_{nq}) \\ V_n Z & V_n Z_q + V_q \end{pmatrix}
 \begin{pmatrix} d_N \\ d_q \end{pmatrix}
 =
--\begin{pmatrix} Z^\top (g + H d_p) \\ v + V_n d_p \end{pmatrix},
+-\begin{pmatrix} Z^\mathsf{T} (g + H d_p) \\ v + V_n d_p \end{pmatrix},
 ```
 
 and the basic amounts follow, $d_B = d_p - R\, d_N - S_q d_q$. A full step meets
@@ -371,13 +371,13 @@ the barrier minimizer converges to the original constrained minimizer.
 At a stationary point $(n^*, y^*)$ of the barrier-augmented Lagrangian
 
 ```math
-\mathcal{L}(n, y;\, \mu) = \phi_\mu(n) + y^\top (A n - b)
+\mathcal{L}(n, y;\, \mu) = \phi_\mu(n) + y^\mathsf{T} (A n - b)
 ```
 
 the first-order KKT conditions are:
 
 ```math
-e_x(n,y;\mu) := \nabla_n f(n) + A^\top y - \frac{\mu}{n - \ell} = 0
+e_x(n,y;\mu) := \nabla_n f(n) + A^\mathsf{T} y - \frac{\mu}{n - \ell} = 0
 \qquad (\text{optimality, } n_s \text{ equations})
 ```
 
@@ -395,7 +395,7 @@ $\|e_x\|_\infty$ and $\|e_w\|_\infty$.
 Let $s_i := n_i - \ell_i > 0$ denote the slacks and
 
 ```math
-g_L(n,y) \;:=\; \nabla_n f(n) + A^\top y
+g_L(n,y) \;:=\; \nabla_n f(n) + A^\mathsf{T} y
 ```
 
 the gradient of the Lagrangian without the bound term. The barrier stationarity
@@ -529,7 +529,7 @@ here for the general convex program.
 
 ### The formulation
 
-Let `u := -A^\top y`. The stationarity conditions split by the nature of the
+Let `u := -A^\mathsf{T} y`. The stationarity conditions split by the nature of the
 variable:
 
 ```math
@@ -1182,7 +1182,7 @@ At each Newton iteration we solve the $(n_s + m) \times (n_s + m)$ saddle-point
 system:
 
 ```math
-\begin{pmatrix} H & A^\top \\ A & 0 \end{pmatrix}
+\begin{pmatrix} H & A^\mathsf{T} \\ A & 0 \end{pmatrix}
 \begin{pmatrix} \delta n \\ \delta y \end{pmatrix}
 =
 -\begin{pmatrix} e_x \\ e_w \end{pmatrix}
@@ -1197,21 +1197,21 @@ h_i = \frac{\partial^2 f}{\partial n_i^2} + \frac{\mu}{(n_i - \ell_i)^2}.
 ### Schur complement reduction
 
 Because $H$ is diagonal, $\delta n$ can be eliminated analytically.
-From the first block row: $\delta n = -H^{-1}(e_x + A^\top \delta y)$.
+From the first block row: $\delta n = -H^{-1}(e_x + A^\mathsf{T} \delta y)$.
 Substituting into $A\,\delta n = -e_w$ gives the $m \times m$ Schur system:
 
 ```math
 S\,\delta y = e_w - A H^{-1} e_x,
 \qquad
-S = A H^{-1} A^\top \in \mathbb{R}^{m \times m}.
+S = A H^{-1} A^\mathsf{T} \in \mathbb{R}^{m \times m}.
 ```
 
 Once $\delta y$ is found, $\delta n$ is recovered by back-substitution.
 
 **Implementation.** $S$ is built as a single BLAS GEMM:
-$S = \tilde{A} A^\top$ where $\tilde{A}_{ik} = A_{ik}/h_k$ is computed
+$S = \tilde{A} A^\mathsf{T}$ where $\tilde{A}_{ik} = A_{ik}/h_k$ is computed
 in-place. The RHS is then the BLAS GEMV $e_w - \tilde{A}\,e_x$, and
-$\delta n$ is recovered by the BLAS GEMV $A^\top\!\delta y$.
+$\delta n$ is recovered by the BLAS GEMV $A^\mathsf{T}\!\delta y$.
 All three operations reuse the same pre-allocated buffer $\tilde{A}$
 (field `AoverH` of [`NewtonStep`](@ref)).
 
@@ -1393,7 +1393,7 @@ $(n + \alpha\,\delta n,\; y + \alpha\,\delta y)$ satisfies:
 - **Sufficient decrease** on the barrier objective (Armijo condition):
 ```math
 \phi_\mu(n + \alpha\,\delta n) \;\leq\;
-\phi_\mu(n) + \texttt{ls\_alpha}\cdot\alpha\cdot\nabla\phi_\mu^\top\delta n,
+\phi_\mu(n) + \texttt{ls\_alpha}\cdot\alpha\cdot\nabla\phi_\mu^\mathsf{T}\delta n,
 ```
   **or** a sufficient feasibility decrease:
 ```math
@@ -1459,7 +1459,7 @@ KKT system $F(n, y;\, c) = 0$ gives
 \begin{pmatrix} n^* \\ y^* \end{pmatrix}
 = -J^{-1} \frac{\partial F}{\partial c},
 \qquad
-J = \begin{pmatrix} H & A^\top \\ A & 0 \end{pmatrix}.
+J = \begin{pmatrix} H & A^\mathsf{T} \\ A & 0 \end{pmatrix}.
 ```
 
 Two parameter families are of direct chemical interest:
@@ -1472,7 +1472,7 @@ $\partial F/\partial b_j = (0;\, -e_j)$, giving:
 ```math
 S\, \frac{\partial y^*}{\partial b_j} = -e_j,
 \qquad
-\frac{\partial n^*}{\partial b_j} = -H^{-1} A^\top \frac{\partial y^*}{\partial b_j}.
+\frac{\partial n^*}{\partial b_j} = -H^{-1} A^\mathsf{T} \frac{\partial y^*}{\partial b_j}.
 ```
 
 Check: summing over species $i$,
@@ -1488,7 +1488,7 @@ $\partial F/\partial (\mu_k^0/RT) = (e_k;\, 0)$, giving:
 S\, \frac{\partial y^*}{\partial \mu_k^0} = -\frac{A_{:k}}{h_k},
 \qquad
 \frac{\partial n^*}{\partial \mu_k^0} =
--H^{-1}\!\left(e_k + A^\top \frac{\partial y^*}{\partial \mu_k^0}\right).
+-H^{-1}\!\left(e_k + A^\mathsf{T} \frac{\partial y^*}{\partial \mu_k^0}\right).
 ```
 
 **Implementation.** Both sensitivity matrices are computed with a single
@@ -1498,7 +1498,7 @@ sequential scalar solves:
 ```math
 \frac{\partial Y^*}{\partial \mu^0} = S^{-1} \left(-\tilde{A}\right),
 \qquad
-\frac{\partial N^*}{\partial \mu^0} = -H^{-1}\!\left(I + A^\top \frac{\partial Y^*}{\partial \mu^0}\right),
+\frac{\partial N^*}{\partial \mu^0} = -H^{-1}\!\left(I + A^\mathsf{T} \frac{\partial Y^*}{\partial \mu^0}\right),
 ```
 
 where $\tilde{A}_{ik} = A_{ik}/h_k$ (the same buffer built during the last Newton step).
@@ -1551,7 +1551,7 @@ by its starting value $s_i = \max(n_i^{(0)}, 10^{-10})$:
 ```
 
 This transforms the scaled problem so all $\tilde{n}_i = O(1)$ at the starting
-point, making the Schur complement $\tilde{A} H^{-1} \tilde{A}^\top$ well-conditioned
+point, making the Schur complement $\tilde{A} H^{-1} \tilde{A}^\mathsf{T}$ well-conditioned
 across the multi-decade concentration ranges typical in chemical speciation
 (e.g. pH 1–13 where $[\mathrm{H}^+]$ varies over 12 orders of magnitude).
 The scaling is transparent: the returned solution is always in the original units.
